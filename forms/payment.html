@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Оплата — ООО ДЕЗ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="../assets/logo.png" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="site-header__brand" href="../index.html">
+          <img class="site-header__logo" src="../assets/logo.png" alt="ООО ДЕЗ" />
+          <div class="site-header__tagline">Управляющая компания<br />Работающая в сфере не одно десятилетие</div>
+        </a>
+        <div class="site-header__contacts">
+          <a href="tel:+7343778484">+7 343 7-84-84</a>
+          <a href="mailto:OOO_dez@mail.ru">OOO_dez@mail.ru</a>
+        </div>
+        <form class="site-header__search" data-search data-search-base="../search.html" action="../search.html">
+          <input type="search" name="q" aria-label="Поиск" />
+          <button type="submit">Поиск</button>
+        </form>
+        <button class="burger" type="button" data-burger aria-label="Меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </header>
+
+      <nav class="site-nav" data-nav>
+        <div class="site-nav__inner">
+          <div class="site-nav__left">
+            <a class="nav-link" href="../company/index.html" data-nav-path="/company">Компания</a>
+            <a class="nav-link is-active" href="../clients/index.html" data-nav-path="/clients">Клиентам</a>
+            <a class="nav-link" href="../services/index.html" data-nav-path="/services">Услуги</a>
+            <a class="nav-link" href="../questions.html" data-nav-path="/questions.html">Вопросы</a>
+          </div>
+          <div class="site-nav__right">
+            <a class="nav-link" href="../cabinet.html" data-nav-path="/cabinet.html">Кабинет клиента</a>
+            <a class="nav-link" href="../sitemap.html" data-nav-path="/sitemap.html">Карта сайта</a>
+          </div>
+        </div>
+      </nav>
+
+      <main class="main">
+        <section class="content-panel">
+          <h1>Оплата услуг</h1>
+          <p>Онлайн-оплата будет подключена позже. Сейчас можно указать данные для перехода к оплате.</p>
+          <form class="form" data-stub-form>
+            <label>Лицевой счёт<input name="account" required /></label>
+            <label>Сумма<input name="amount" inputmode="decimal" required /></label>
+            <button type="submit">Перейти к оплате</button>
+            <p class="form-note" data-form-note></p>
+          </form>
+          <p><span class="stub-badge">Платёжный шлюз не подключён</span></p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer__inner">
+          <div>
+            <strong>ООО «ДЕЗ»</strong><br />
+            г. Заречный, ул. Попова, 9
+          </div>
+          <div>
+            Диспетчерская: +7 (34377) 7-88-44<br />
+            Офис: +7 (34377) 7-84-84
+          </div>
+          <div>Тепло, уют и забота — наша работа!</div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="../src/js/main.js"></script>
+  </body>
+</html>

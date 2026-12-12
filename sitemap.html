@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Карта сайта — ООО ДЕЗ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="site-header__brand" href="index.html">
+          <img class="site-header__logo" src="assets/logo.png" alt="ООО ДЕЗ" />
+          <div class="site-header__tagline">Управляющая компания<br />Работающая в сфере не одно десятилетие</div>
+        </a>
+        <div class="site-header__contacts">
+          <a href="tel:+7343778484">+7 343 7-84-84</a>
+          <a href="mailto:OOO_dez@mail.ru">OOO_dez@mail.ru</a>
+        </div>
+        <form class="site-header__search" data-search data-search-base="search.html" action="search.html">
+          <input type="search" name="q" aria-label="Поиск" />
+          <button type="submit">Поиск</button>
+        </form>
+        <button class="burger" type="button" data-burger aria-label="Меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </header>
+
+      <nav class="site-nav" data-nav>
+        <div class="site-nav__inner">
+          <div class="site-nav__left">
+            <a class="nav-link" href="company/index.html" data-nav-path="/company">Компания</a>
+            <a class="nav-link" href="clients/index.html" data-nav-path="/clients">Клиентам</a>
+            <a class="nav-link" href="services/index.html" data-nav-path="/services">Услуги</a>
+            <a class="nav-link" href="questions.html" data-nav-path="/questions.html">Вопросы</a>
+          </div>
+          <div class="site-nav__right">
+            <a class="nav-link" href="cabinet.html" data-nav-path="/cabinet.html">Кабинет клиента</a>
+            <a class="nav-link is-active" href="sitemap.html" data-nav-path="/sitemap.html">Карта сайта</a>
+          </div>
+        </div>
+      </nav>
+
+      <main class="main">
+        <section class="content-panel">
+          <h1>Карта сайта</h1>
+          <div class="sitemap-cols">
+            <div>
+              <h2>Компания</h2>
+              <ul>
+                <li><a href="company/index.html">О компании</a></li>
+                <li><a href="company/press.html">Пресс-центр</a></li>
+                <li><a href="company/documents.html">Документы</a></li>
+                <li><a href="company/team.html">Команда</a></li>
+                <li><a href="company/vacancies.html">Вакансии</a></li>
+                <li><a href="company/partners.html">Партнеры</a></li>
+                <li><a href="company/contacts.html">Контакты</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2>Клиентам</h2>
+              <ul>
+                <li><a href="clients/index.html">Клиентам</a></li>
+                <li><a href="clients/my-home.html">Мой дом</a></li>
+                <li><a href="clients/social.html">Меры соц.поддержки</a></li>
+                <li><a href="clients/repairs.html">Ремонт</a></li>
+                <li><a href="clients/reception.html">Прием граждан</a></li>
+                <li><a href="clients/handbook.html">Справочник</a></li>
+                <li><a href="clients/feedback.html">Обратная связь</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2>Услуги и сервисы</h2>
+              <ul>
+                <li><a href="services/index.html">Услуги</a></li>
+                <li><a href="forms/meters.html">Показания</a></li>
+                <li><a href="forms/request.html">Заявки</a></li>
+                <li><a href="forms/payment.html">Оплата</a></li>
+                <li><a href="questions.html">Вопросы</a></li>
+                <li><a href="cabinet.html">Кабинет клиента</a></li>
+                <li><a href="search.html">Поиск</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer__inner">
+          <div>
+            <strong>ООО «ДЕЗ»</strong><br />
+            г. Заречный, ул. Попова, 9
+          </div>
+          <div>
+            Диспетчерская: +7 (34377) 7-88-44<br />
+            Офис: +7 (34377) 7-84-84
+          </div>
+          <div>Тепло, уют и забота — наша работа!</div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="src/js/main.js"></script>
+  </body>
+</html>
