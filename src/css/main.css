@@ -305,7 +305,13 @@ select {
   align-items: start;
 }
 
-.sidebar {
+.layout--with-subnav {
+  grid-template-columns: 260px 260px 1fr;
+  gap: 28px;
+}
+
+.sidebar,
+.subnav {
   background: var(--color-primary-soft);
   border-radius: var(--radius);
   padding: 24px 20px;
@@ -315,7 +321,12 @@ select {
   min-height: 420px;
 }
 
-.sidebar__link {
+.subnav {
+  gap: 14px;
+}
+
+.sidebar__link,
+.subnav__link {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -330,8 +341,16 @@ select {
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
+.subnav__link {
+  min-height: 64px;
+  font-size: 17px;
+  padding: 10px 12px;
+}
+
 .sidebar__link:hover,
-.sidebar__link.is-active {
+.sidebar__link.is-active,
+.subnav__link:hover,
+.subnav__link.is-active {
   background: rgba(1, 0, 220, 0.45);
   transform: translateY(-1px);
 }
@@ -503,7 +522,8 @@ select {
 }
 
 .team-list a,
-.list-links a {
+.list-links a,
+.list-links__item {
   display: block;
   background: var(--color-primary-muted);
   border-radius: 18px;
@@ -652,11 +672,13 @@ select {
     text-align: center;
   }
 
-  .layout {
+  .layout,
+  .layout--with-subnav {
     grid-template-columns: 1fr;
   }
 
-  .sidebar {
+  .sidebar,
+  .subnav {
     min-height: 0;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -678,7 +700,8 @@ select {
     grid-template-columns: 1fr;
   }
 
-  .sidebar {
+  .sidebar,
+  .subnav {
     grid-template-columns: 1fr;
   }
 

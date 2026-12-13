@@ -13,11 +13,32 @@ const companySidebar = [
   ['Контакты', '/company/contacts.html'],
 ]
 
+const teamSubnav = [
+  ['Управление', '/company/team-management.html'],
+  ['Правовой отдел', '/company/team-legal.html'],
+  ['Отдел текущих и капитальных ремонтов', '/company/team-repairs.html'],
+  ['Отдел по расчетам и учету населения', '/company/team-billing.html'],
+  ['Отдел технического контроля', '/company/team-tech.html'],
+  ['Планово-экономический отдел', '/company/team-economy.html'],
+]
+
+const pressSubnav = [
+  ['Новости ООО «ДЕЗ»', '/company/news.html'],
+  ['Архив новостей', '/company/news-archive.html'],
+  ['СМИ о ЖКХ', '/company/media.html'],
+  ['Фотогалерея', '/company/gallery.html'],
+]
+
+const partnersSubnav = [
+  ['Санитарное содержание', '/company/partners-sanitary.html'],
+  ['Поставщики коммунальных услуг', '/company/partners.html'],
+]
+
 const clientsSidebar = [
   ['Мой дом', '/clients/my-home.html'],
-  ['Меры соц.поддержки', '/clients/social.html'],
+  ['Меры соц. поддержки', '/clients/social.html'],
   ['Капитальный и текущий ремонт', '/clients/repairs.html'],
-  ['Прием граждан', '/clients/reception.html'],
+  ['Приём граждан', '/clients/reception.html'],
   ['Справочник клиента', '/clients/handbook.html'],
   ['Обратная связь', '/clients/feedback.html'],
 ]
@@ -29,31 +50,40 @@ const servicesSidebar = [
   ['Платные услуги', '/services/paid.html'],
 ]
 
-function depthOf(path) {
-  return path.split('/').filter(Boolean).length - (path.endsWith('.html') ? 1 : 0)
-}
-
 function assetPrefix(path) {
   const d = Math.max(0, path.split('/').filter(Boolean).length - 1)
   return d === 0 ? '' : '../'.repeat(d)
 }
 
-function shell({ path, title, nav, body, sidebar = null, sidebarActive = null }) {
-  const prefix = assetPrefix(path)
-  const active = (key) => (nav === key ? ' is-active' : '')
-  const side =
-    sidebar
+function renderNavLinks(items, prefix, activeHref, className) {
+  return (
+    items
       ?.map(([label, href]) => {
-        const isActive = sidebarActive === href ? ' is-active' : ''
-        return `<a class="sidebar__link${isActive}" href="${prefix}${href.replace(/^\//, '')}" data-nav-path="${href}">${label}</a>`
+        const isActive = activeHref === href ? ' is-active' : ''
+        return `<a class="${className}${isActive}" href="${prefix}${href.replace(/^\//, '')}" data-nav-path="${href}">${label}</a>`
       })
       .join('\n          ') || ''
+  )
+}
+
+function shell({ path, title, nav, body, sidebar = null, sidebarActive = null, subnav = null, subnavActive = null }) {
+  const prefix = assetPrefix(path)
+  const active = (key) => (nav === key ? ' is-active' : '')
+  const side = renderNavLinks(sidebar, prefix, sidebarActive, 'sidebar__link')
+  const sub = renderNavLinks(subnav, prefix, subnavActive, 'subnav__link')
 
   const content = sidebar
-    ? `<div class="layout">
+    ? `<div class="layout${subnav ? ' layout--with-subnav' : ''}">
         <aside class="sidebar">
           ${side}
         </aside>
+        ${
+          subnav
+            ? `<aside class="subnav">
+          ${sub}
+        </aside>`
+            : ''
+        }
         <section class="content-panel">
           ${body}
         </section>
@@ -79,7 +109,7 @@ function shell({ path, title, nav, body, sidebar = null, sidebarActive = null })
           <div class="site-header__tagline">Управляющая компания<br />Работающая в сфере не одно десятилетие</div>
         </a>
         <div class="site-header__contacts">
-          <a href="tel:+7343778484">+7 343 7-84-84</a>
+          <a href="tel:+73437778484">+7 (34377) 7-84-84</a>
           <a href="mailto:OOO_dez@mail.ru">OOO_dez@mail.ru</a>
         </div>
         <form class="site-header__search" data-search data-search-base="${prefix}search.html" action="${prefix}search.html">
@@ -144,8 +174,8 @@ add('index.html', {
           <img src="assets/hero-city.jpg" alt="Город Заречный" />
         </div>
         <div class="hero__actions">
-          <a class="action-btn" href="forms/meters.html">Передать показания<br />счетчиков</a>
-          <a class="action-btn" href="forms/request.html">Прием заявок</a>
+          <a class="action-btn" href="forms/meters.html">Передать показания<br />счётчиков</a>
+          <a class="action-btn" href="forms/request.html">Приём заявок</a>
           <a class="action-btn" href="clients/repairs.html">Капитальный ремонт</a>
           <a class="action-btn" href="forms/payment.html">Оплата</a>
         </div>
@@ -182,14 +212,9 @@ add('company/press.html', {
   nav: 'company',
   sidebar: companySidebar,
   sidebarActive: '/company/press.html',
+  subnav: pressSubnav,
   body: `<h1>Пресс-центр</h1>
-          <p>Новости компании, публикации СМИ и фотоматериалы.</p>
-          <div class="card-grid">
-            <a class="card" href="../company/news.html"><h3>Новости</h3><p>Актуальные события ООО «ДЕЗ»</p></a>
-            <a class="card" href="../company/media.html"><h3>СМИ о ЖКХ</h3><p>Публикации и обзоры</p></a>
-            <a class="card" href="../company/gallery.html"><h3>Фотогалерея</h3><p>До и после, конкурсы, события</p></a>
-            <a class="card" href="../company/news-archive.html"><h3>Архив новостей</h3><p>Материалы прошлых периодов</p></a>
-          </div>`,
+          <p>Новости компании, публикации СМИ и фотоматериалы. Выберите раздел слева.</p>`,
 })
 
 add('company/news.html', {
@@ -197,6 +222,8 @@ add('company/news.html', {
   nav: 'company',
   sidebar: companySidebar,
   sidebarActive: '/company/press.html',
+  subnav: pressSubnav,
+  subnavActive: '/company/news.html',
   body: `<h1>Новости ООО «ДЕЗ»</h1>
           <div class="card-grid">
             <article class="card"><h3>Подготовка к отопительному сезону</h3><p>Проводятся плановые работы на сетях и оборудовании домов.</p></article>
@@ -210,12 +237,14 @@ add('company/media.html', {
   nav: 'company',
   sidebar: companySidebar,
   sidebarActive: '/company/press.html',
+  subnav: pressSubnav,
+  subnavActive: '/company/media.html',
   body: `<h1>СМИ о ЖКХ</h1>
           <p>Подборка публикаций о сфере ЖКХ и работе управляющих компаний.</p>
           <div class="list-links team-list">
-            <a href="#">Обзор практики управления МКД</a>
-            <a href="#">Как читать квитанцию ЖКУ</a>
-            <a href="#">Капитальный ремонт: права жителей</a>
+            <span class="list-links__item">Обзор практики управления МКД</span>
+            <span class="list-links__item">Как читать квитанцию ЖКУ</span>
+            <span class="list-links__item">Капитальный ремонт: права жителей</span>
           </div>`,
 })
 
@@ -224,6 +253,8 @@ add('company/gallery.html', {
   nav: 'company',
   sidebar: companySidebar,
   sidebarActive: '/company/press.html',
+  subnav: pressSubnav,
+  subnavActive: '/company/gallery.html',
   body: `<h1>Фотогалерея</h1>
           <div class="card-grid">
             <a class="card" href="../company/gallery-repair.html"><h3>Капремонт: до и после</h3><p>Результаты работ</p></a>
@@ -242,6 +273,8 @@ add('company/gallery-repair.html', {
   nav: 'company',
   sidebar: companySidebar,
   sidebarActive: '/company/press.html',
+  subnav: pressSubnav,
+  subnavActive: '/company/gallery.html',
   body: `<h1>Капремонт: до и после</h1>
           <div class="gallery">
             <div class="gallery__item"><img src="../assets/hero-city.jpg" alt="До" /></div>
@@ -254,6 +287,8 @@ add('company/gallery-contest.html', {
   nav: 'company',
   sidebar: companySidebar,
   sidebarActive: '/company/press.html',
+  subnav: pressSubnav,
+  subnavActive: '/company/gallery.html',
   body: `<h1>Конкурсы</h1>
           <div class="card-grid">
             <a class="card" href="../company/contest-house.html"><h3>Лучший дом</h3><p>Фото участников</p></a>
@@ -272,6 +307,8 @@ for (const [file, title] of [
     nav: 'company',
     sidebar: companySidebar,
     sidebarActive: '/company/press.html',
+    subnav: pressSubnav,
+    subnavActive: '/company/gallery.html',
     body: `<h1>${title}</h1>
           <div class="gallery">
             <div class="gallery__item"><img src="../assets/hero-city.jpg" alt="" /></div>
@@ -286,11 +323,13 @@ add('company/news-archive.html', {
   nav: 'company',
   sidebar: companySidebar,
   sidebarActive: '/company/press.html',
+  subnav: pressSubnav,
+  subnavActive: '/company/news-archive.html',
   body: `<h1>Архив новостей</h1>
           <div class="list-links team-list">
-            <a href="#">2024 — новости компании</a>
-            <a href="#">2023 — новости компании</a>
-            <a href="#">2022 — новости компании</a>
+            <span class="list-links__item">2024 — новости компании</span>
+            <span class="list-links__item">2023 — новости компании</span>
+            <span class="list-links__item">2022 — новости компании</span>
           </div>`,
 })
 
@@ -302,10 +341,10 @@ add('company/documents.html', {
   body: `<h1>Документы</h1>
           <p>Учредительные и раскрываемые сведения управляющей организации.</p>
           <div class="list-links team-list">
-            <a href="#">Устав ООО «ДЕЗ»</a>
-            <a href="#">Лицензия на управление МКД</a>
-            <a href="#">Сведения о домах в управлении</a>
-            <a href="#">Отчётность и тарифы</a>
+            <span class="list-links__item">Устав ООО «ДЕЗ»</span>
+            <span class="list-links__item">Лицензия на управление МКД</span>
+            <span class="list-links__item">Сведения о домах в управлении</span>
+            <span class="list-links__item">Отчётность и тарифы</span>
           </div>`,
 })
 
@@ -314,24 +353,17 @@ add('company/team.html', {
   nav: 'company',
   sidebar: companySidebar,
   sidebarActive: '/company/team.html',
+  subnav: teamSubnav,
   body: `<h1>Команда</h1>
-          <p>Отделы управляющей компании:</p>
-          <div class="team-list">
-            <a href="../company/team-management.html">Управление</a>
-            <a href="../company/team-legal.html">Правовой отдел</a>
-            <a href="../company/team-repairs.html">Отдел текущих и капитальных ремонтов</a>
-            <a href="../company/team-billing.html">Отдел по расчетам и учету населения</a>
-            <a href="../company/team-tech.html">Отдел технического контроля</a>
-            <a href="../company/team-economy.html">Планово-экономический отдел</a>
-          </div>`,
+          <p>Выберите отдел в списке рядом — так проще не запутаться.</p>`,
 })
 
 for (const [file, title, text] of [
   ['team-management.html', 'Управление', 'Руководство компании координирует работу отделов и взаимодействие с жителями.'],
   ['team-legal.html', 'Правовой отдел', 'Юридическое сопровождение договоров, претензионной работы и раскрытия информации.'],
-  ['team-repairs.html', 'Отдел ремонтов', 'Планирование и контроль текущего и капитального ремонта общего имущества.'],
-  ['team-billing.html', 'Отдел расчётов', 'Начисления, квитанции, сверки платежей и консультации по лицевым счетам.'],
-  ['team-tech.html', 'Технический контроль', 'Обходы, мониторинг инженерных систем и качество содержания домов.'],
+  ['team-repairs.html', 'Отдел текущих и капитальных ремонтов', 'Планирование и контроль текущего и капитального ремонта общего имущества.'],
+  ['team-billing.html', 'Отдел по расчетам и учету населения', 'Начисления, квитанции, сверки платежей и консультации по лицевым счетам.'],
+  ['team-tech.html', 'Отдел технического контроля', 'Обходы, мониторинг инженерных систем и качество содержания домов.'],
   ['team-economy.html', 'Планово-экономический отдел', 'Тарифы, сметы, экономическое планирование и отчётность.'],
 ]) {
   add(`company/${file}`, {
@@ -339,6 +371,8 @@ for (const [file, title, text] of [
     nav: 'company',
     sidebar: companySidebar,
     sidebarActive: '/company/team.html',
+    subnav: teamSubnav,
+    subnavActive: `/company/${file}`,
     body: `<h1>${title}</h1><p>${text}</p>`,
   })
 }
@@ -362,10 +396,11 @@ add('company/partners.html', {
   nav: 'company',
   sidebar: companySidebar,
   sidebarActive: '/company/partners.html',
-  body: `<h1>Партнеры</h1>
-          <p>Организации, с которыми сотрудничает ООО «ДЕЗ».</p>
+  subnav: partnersSubnav,
+  subnavActive: '/company/partners.html',
+  body: `<h1>Поставщики коммунальных услуг</h1>
+          <p>Организации, с которыми сотрудничает ООО «ДЕЗ» по тепло-, водо- и электроснабжению, а также другие подрядчики.</p>
           <div class="card-grid">
-            <a class="card" href="../company/partners-sanitary.html"><h3>Санитарное содержание</h3><p>Подрядчики по содержанию территории</p></a>
             <article class="card"><h3>Ресурсоснабжающие организации</h3><p>Тепло, вода, электроэнергия</p></article>
             <article class="card"><h3>Подрядчики ремонта</h3><p>Работы по текущему и капремонту</p></article>
           </div>`,
@@ -376,6 +411,8 @@ add('company/partners-sanitary.html', {
   nav: 'company',
   sidebar: companySidebar,
   sidebarActive: '/company/partners.html',
+  subnav: partnersSubnav,
+  subnavActive: '/company/partners-sanitary.html',
   body: `<h1>Санитарное содержание</h1>
           <p>Информация о партнёрах по санитарному содержанию придомовых территорий и мест общего пользования.</p>`,
 })
@@ -390,7 +427,7 @@ add('company/contacts.html', {
           <p>624250, Свердловская обл., г. Заречный, ул. Попова, д. 9</p>
           <p>Офис: +7 (34377) 7-84-84</p>
           <p>Диспетчерская: +7 (34377) 7-88-44</p>
-          <p>E-mail: OOO_dez@mail.ru</p>
+          <p>Почта: OOO_dez@mail.ru</p>
           <p>Пн–Чт 8:00–17:15, Пт 8:00–16:00, перерыв 12:00–13:00</p>`,
 })
 
@@ -432,16 +469,16 @@ add('clients/announcements.html', {
 })
 
 add('clients/social.html', {
-  title: 'Меры соц.поддержки',
+  title: 'Меры соц. поддержки',
   nav: 'clients',
   sidebar: clientsSidebar,
   sidebarActive: '/clients/social.html',
   body: `<h1>Меры социальной поддержки</h1>
           <p>Информация о льготах, субсидиях и компенсации расходов на ЖКУ.</p>
           <div class="list-links team-list">
-            <a href="#">Субсидии на оплату ЖКУ</a>
-            <a href="#">Льготные категории граждан</a>
-            <a href="#">Куда обратиться за оформлением</a>
+            <span class="list-links__item">Субсидии на оплату ЖКУ</span>
+            <span class="list-links__item">Льготные категории граждан</span>
+            <span class="list-links__item">Куда обратиться за оформлением</span>
           </div>`,
 })
 
@@ -460,7 +497,7 @@ add('clients/repairs.html', {
 })
 
 add('clients/reception.html', {
-  title: 'Прием граждан',
+  title: 'Приём граждан',
   nav: 'clients',
   sidebar: clientsSidebar,
   sidebarActive: '/clients/reception.html',
@@ -510,8 +547,7 @@ add('services/index.html', {
             <a class="card" href="../services/utilities.html"><h3>ЖКУ и тарифы</h3><p>Жилищно-коммунальные услуги</p></a>
             <a class="card" href="../services/extra.html"><h3>Доп. услуги</h3><p>Дополнительные сервисы</p></a>
             <a class="card" href="../services/paid.html"><h3>Платные услуги</h3><p>Заявки на платные работы</p></a>
-          </div>
-          <p><span class="stub-badge">Раздел собран в стиле макета Figma</span></p>`,
+          </div>`,
 })
 
 add('services/management.html', {
@@ -564,7 +600,7 @@ add('services/paid.html', {
 const questionsSidebar = [
   ['Монетизация', '/questions.html#monetization'],
   ['Оплата ЖКУ', '/questions.html#payment'],
-  ['Перепрограммирование приборов учета электроэнергии', '/questions.html#meters'],
+  ['Перепрограммирование приборов учёта электроэнергии', '/questions.html#meters'],
   ['Тарифы ЖКХ', '/questions.html#tariffs'],
 ]
 
@@ -588,7 +624,7 @@ add('questions.html', {
           </div>
           <div class="faq" id="meters">
             <details>
-              <summary>Перепрограммирование приборов учета электроэнергии</summary>
+              <summary>Перепрограммирование приборов учёта электроэнергии</summary>
               <p>Заявки на перепрограммирование приборов учёта принимаются через форму заявок или диспетчерскую.</p>
             </details>
           </div>
@@ -639,14 +675,13 @@ add('forms/payment.html', {
   nav: 'clients',
   body: `<section class="content-panel">
           <h1>Оплата услуг</h1>
-          <p>Онлайн-оплата будет подключена позже. Сейчас можно указать данные для перехода к оплате.</p>
+          <p>Онлайн-оплата скоро станет доступна. Пока можно оплатить в банке, через терминал или по реквизитам в квитанции.</p>
           <form class="form" data-stub-form>
             <label>Лицевой счёт<input name="account" required /></label>
             <label>Сумма<input name="amount" inputmode="decimal" required /></label>
             <button type="submit">Перейти к оплате</button>
             <p class="form-note" data-form-note></p>
           </form>
-          <p><span class="stub-badge">Платёжный шлюз не подключён</span></p>
         </section>`,
 })
 
@@ -655,14 +690,13 @@ add('cabinet.html', {
   nav: 'cabinet',
   body: `<section class="content-panel">
           <h1>Кабинет клиента</h1>
-          <p>Личный кабинет будет подключён на этапе бэкенда.</p>
+          <p>Личный кабинет скоро откроется. Пока можно передать показания, оставить заявку или написать через «Обратную связь».</p>
           <form class="form" data-stub-form>
             <label>Логин / лицевой счёт<input name="login" required /></label>
             <label>Пароль<input name="password" type="password" required /></label>
             <button type="submit">Войти</button>
             <p class="form-note" data-form-note></p>
           </form>
-          <p><span class="stub-badge">Демо-форма входа</span></p>
         </section>`,
 })
 
@@ -702,9 +736,9 @@ add('sitemap.html', {
               <ul>
                 <li><a href="clients/index.html">Клиентам</a></li>
                 <li><a href="clients/my-home.html">Мой дом</a></li>
-                <li><a href="clients/social.html">Меры соц.поддержки</a></li>
+                <li><a href="clients/social.html">Меры соц. поддержки</a></li>
                 <li><a href="clients/repairs.html">Ремонт</a></li>
-                <li><a href="clients/reception.html">Прием граждан</a></li>
+                <li><a href="clients/reception.html">Приём граждан</a></li>
                 <li><a href="clients/handbook.html">Справочник</a></li>
                 <li><a href="clients/feedback.html">Обратная связь</a></li>
               </ul>

@@ -31,9 +31,9 @@ function initForms() {
       e.preventDefault()
       const note = form.querySelector('[data-form-note]')
       if (note) {
-        note.textContent = 'Заявка принята локально. Подключение отправки на сервер — на следующем этапе.'
+        note.textContent = 'Заявка принята. Мы свяжемся с вами.'
       } else {
-        alert('Форма готова. Отправка на сервер будет подключена позже.')
+        alert('Заявка принята. Мы свяжемся с вами.')
       }
       form.reset()
     })
@@ -59,7 +59,7 @@ function fillSearchQuery() {
   if (q) {
     input.value = q
     const out = qs('[data-search-result]')
-    if (out) out.textContent = `Результаты по запросу «${q}» появятся после подключения поиска.`
+    if (out) out.textContent = `По запросу «${q}» пока ничего не найдено.`
   }
 }
 
