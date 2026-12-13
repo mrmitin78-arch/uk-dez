@@ -63,10 +63,67 @@ function fillSearchQuery() {
   }
 }
 
+function initFaq() {
+  const root = qs('[data-faq]')
+  if (!root) return
+
+  const categories = [...root.querySelectorAll('[data-faq-category]')]
+  const byId = new Map(categories.map((el) => [el.id, el]))
+  const itemToCategory = new Map()
+  categories.forEach((cat) => {
+    cat.querySelectorAll('.faq-item[id]').forEach((item) => {
+      itemToCategory.set(item.id, cat.id)
+    })
+  })
+
+  const defaultId = categories[0]?.id || 'monetization'
+
+  function setSidebarActive(categoryId) {
+    document.querySelectorAll('.sidebar__link[data-nav-path^="/questions.html"]').forEach((link) => {
+      const path = link.getAttribute('data-nav-path') || ''
+      link.classList.toggle('is-active', path === `/questions.html#${categoryId}`)
+    })
+  }
+
+  function activate(categoryId, scrollId) {
+    const nextId = byId.has(categoryId) ? categoryId : defaultId
+    categories.forEach((cat) => {
+      cat.classList.toggle('is-active', cat.id === nextId)
+    })
+    setSidebarActive(nextId)
+    if (!scrollId) return
+    requestAnimationFrame(() => {
+      const target = document.getElementById(scrollId)
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
+
+  function syncFromHash() {
+    const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''))
+    if (!hash) {
+      activate(defaultId)
+      return
+    }
+    if (byId.has(hash)) {
+      activate(hash)
+      return
+    }
+    if (itemToCategory.has(hash)) {
+      activate(itemToCategory.get(hash), hash)
+      return
+    }
+    activate(defaultId)
+  }
+
+  window.addEventListener('hashchange', syncFromHash)
+  syncFromHash()
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initNav()
   initSearch()
   initForms()
   highlightActive()
   fillSearchQuery()
+  initFaq()
 })

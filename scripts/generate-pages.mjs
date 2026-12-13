@@ -1,8 +1,60 @@
-import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs'
+import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const faqData = JSON.parse(readFileSync(join(root, 'src/data/faq.json'), 'utf8'))
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+function renderAnswerHtml(text) {
+  return String(text)
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .map((block) => `<p>${escapeHtml(block).replace(/\n/g, '<br />')}</p>`)
+    .join('\n              ')
+}
+
+function renderFaqBody(data) {
+  const categories = data.categories
+    .map((cat, index) => {
+      const toc = cat.items
+        .map((item) => `<li><a href="#${item.id}">${escapeHtml(item.question)}</a></li>`)
+        .join('\n            ')
+      const items = cat.items
+        .map(
+          (item) => `<article class="faq-item" id="${item.id}">
+            <h3 class="faq-item__q">${escapeHtml(item.question)}</h3>
+            <div class="faq-item__a">
+              ${renderAnswerHtml(item.answer)}
+            </div>
+            <a class="faq-item__top" href="#${cat.id}">Наверх</a>
+          </article>`,
+        )
+        .join('\n          ')
+      const active = index === 0 ? ' is-active' : ''
+      return `<div class="faq-category${active}" id="${cat.id}" data-faq-category>
+          <h2 class="faq-category__title">${escapeHtml(cat.title)}</h2>
+          <ul class="faq-toc">
+            ${toc}
+          </ul>
+          ${items}
+        </div>`
+    })
+    .join('\n        ')
+
+  return `<h1>Вопросы</h1>
+        <div class="faq" data-faq>
+        ${categories}
+        </div>`
+}
 
 const companySidebar = [
   ['Пресс-центр', '/company/press.html'],
@@ -44,9 +96,9 @@ const clientsSidebar = [
 ]
 
 const servicesSidebar = [
-  ['Управление МКД', '/services/management.html'],
-  ['ЖКУ и тарифы', '/services/utilities.html'],
-  ['Доп. услуги и тарифы', '/services/extra.html'],
+  ['Управление многоквартирными домами', '/services/management.html'],
+  ['Жилищно-коммунальные услуги, тарифы', '/services/utilities.html'],
+  ['Дополнительные услуги, тарифы', '/services/extra.html'],
   ['Платные услуги', '/services/paid.html'],
 ]
 
@@ -66,7 +118,17 @@ function renderNavLinks(items, prefix, activeHref, className) {
   )
 }
 
-function shell({ path, title, nav, body, sidebar = null, sidebarActive = null, subnav = null, subnavActive = null }) {
+function shell({
+  path,
+  title,
+  nav,
+  body,
+  sidebar = null,
+  sidebarActive = null,
+  subnav = null,
+  subnavActive = null,
+  panelClass = 'content-panel',
+}) {
   const prefix = assetPrefix(path)
   const active = (key) => (nav === key ? ' is-active' : '')
   const side = renderNavLinks(sidebar, prefix, sidebarActive, 'sidebar__link')
@@ -84,7 +146,7 @@ function shell({ path, title, nav, body, sidebar = null, sidebarActive = null, s
         </aside>`
             : ''
         }
-        <section class="content-panel">
+        <section class="${panelClass}">
           ${body}
         </section>
       </div>`
@@ -540,13 +602,12 @@ add('services/index.html', {
   title: 'Услуги',
   nav: 'services',
   sidebar: servicesSidebar,
-  body: `<h1>Услуги</h1>
-          <p>Управление многоквартирными домами, жилищно-коммунальные и дополнительные услуги.</p>
-          <div class="card-grid">
-            <a class="card" href="../services/management.html"><h3>Управление МКД</h3><p>Профессиональное управление домами</p></a>
-            <a class="card" href="../services/utilities.html"><h3>ЖКУ и тарифы</h3><p>Жилищно-коммунальные услуги</p></a>
-            <a class="card" href="../services/extra.html"><h3>Доп. услуги</h3><p>Дополнительные сервисы</p></a>
-            <a class="card" href="../services/paid.html"><h3>Платные услуги</h3><p>Заявки на платные работы</p></a>
+  sidebarActive: '/services/management.html',
+  panelClass: 'content-panel content-panel--services',
+  body: `<div class="services-overview">
+            <p>Профессиональное управление&nbsp;многоквартирными домами, административно-производственными зданиями и сооружениями с прилегающей к ним территорией – основное направление деятельности нашей компании.</p>
+            <p>Наша компания обеспечивает&nbsp;предоставление самого полного спектра услуг по управлению и эксплуатации объектов недвижимости, что включает полный комплекс технического обслуживания инженерных систем зданий: отопления, водоснабжения, кондиционирования и вентиляции, обслуживания лифтового хозяйства, обслуживание систем коллективного теле- и радиоприема, санитарное содержание мест общего пользования, уборку прилегающих территорий, сбор и вывоз мусора, обеспечение санитарно-эпидемиологической безопасности зданий, обеспечение охраны жилых и нежилых зданий, а также организует работу с ресурсоснабжающими и эксплуатирующими организациями: обеспечивает заключение договоров, контролирует качество и количество предоставляемых услуг.</p>
+            <p>В настоящее время российский рынок недвижимости выходит на качественно новый уровень. Сложившиеся годами образы некомпетентных сантехников или электриков безвозвратно уходят в прошлое, на смену им приходят высокооплачиваемые профессионалы своего дела.</p>
           </div>`,
 })
 
@@ -555,8 +616,48 @@ add('services/management.html', {
   nav: 'services',
   sidebar: servicesSidebar,
   sidebarActive: '/services/management.html',
-  body: `<h1>Управление многоквартирными домами</h1>
-          <p>ООО «ДЕЗ» обеспечивает содержание общего имущества, организацию ремонтов, работу с подрядчиками и взаимодействие с жителями.</p>`,
+  body: `<div class="service-article">
+            <h1>Управление многоквартирными домами</h1>
+            <p>Профессиональное управление многоквартирными домами, административно-производственными зданиями и сооружениями с прилегающей к ним территорией — основное направление деятельности нашей компании.</p>
+            <p>Наша компания обеспечивает предоставление самого полного спектра услуг по управлению и эксплуатации объектов недвижимости, что включает полный комплекс технического обслуживания инженерных систем зданий: отопления, водоснабжения, кондиционирования и вентиляции, обслуживания лифтового хозяйства, обслуживание систем коллективного теле- и радиоприема, санитарное содержание мест общего пользования, уборку прилегающих территорий, сбор и вывоз мусора, обеспечение санитарно-эпидемиологической безопасности зданий, обеспечение охраны жилых и нежилых зданий, а также организует работу с ресурсоснабжающими и эксплуатирующими организациями: обеспечивает заключение договоров, контролирует качество и количество предоставляемых услуг.</p>
+            <p>В настоящее время российский рынок недвижимости выходит на качественно новый уровень. Сложившиеся годами образы некомпетентных сантехников или электриков безвозвратно уходят в прошлое, на смену им приходят высокооплачиваемые профессионалы своего дела.</p>
+
+            <div class="service-article__docs">
+              <p class="service-article__docs-title">Документы</p>
+              <div class="list-links team-list">
+                <span class="list-links__item">Проект решения собрания собственников</span>
+                <span class="list-links__item">Перечень работ и услуг по содержанию и ремонту общего имущества в МКД</span>
+                <span class="list-links__item">Проект договора управления многоквартирным домом</span>
+              </div>
+            </div>
+
+            <h2>Управляющая компания «ДЕЗ» выполняет:</h2>
+
+            <h3>1. Управление многоквартирным домом</h3>
+            <ul>
+              <li>стоимостное управление, направленное на долгосрочную сохранность конструкций и инженерных систем дома;</li>
+              <li>хранение и ведение технической документации на здания, инженерные сооружения МКД, элементы благоустройства, зелёные насаждения, дороги и тротуары;</li>
+              <li>правовое сопровождение: защита интересов собственников по объёму и качеству коммунальных услуг, взаимодействие с юридическими лицами, согласование перепланировок и переустройств;</li>
+              <li>представление интересов собственников в отношениях с третьими лицами, в том числе органами власти и управления;</li>
+              <li>обеспечение работы паспортного стола, регистрационный учёт, выдача справок и выписок;</li>
+              <li>организация расчётов с населением: определение размера и начисление платы за ЖКУ и иные услуги с учётом льгот; формирование баз данных по расчётам и расходам на содержание и ремонт общего имущества;</li>
+              <li>заключение договоров с ресурсоснабжающими и эксплуатирующими организациями, контроль качества предоставляемых услуг;</li>
+              <li>организация расчётов с исполнителями услуг.</li>
+            </ul>
+
+            <h3>2. Содержание и эксплуатация многоквартирного дома</h3>
+            <ul>
+              <li>комплексная уборка мест общего пользования, вспомогательных помещений и придомовой территории; прочистка и промывка мусоропроводов; дератизация и дезинфекция; уборка снега и мусора;</li>
+              <li>сбор твёрдых бытовых отходов у населения;</li>
+              <li>содержание придомовой территории, включая уборку, уход за зелёными насаждениями, элементами благоустройства и иными объектами, предназначенными для обслуживания дома; зимой — очистка от снега и наледи;</li>
+              <li>подготовка объекта к сезонным условиям эксплуатации (устранение неисправностей, наладка внутридомовых инженерных систем, гидравлические испытания);</li>
+              <li>обеспечение технического обслуживания силами специализированных организаций: технические осмотры, планирование, выбор подрядчиков, технический надзор, приёмка работ и отчётность;</li>
+              <li>обеспечение мер пожарной безопасности в соответствии с законодательством РФ;</li>
+              <li>обслуживание внутридомового газового оборудования;</li>
+              <li>содержание общестроительных конструкций (очистка кровли и козырьков подъездов от снега, мусора и наледи);</li>
+              <li>работа диспетчерской службы: приём сообщений и заявок от населения и городских служб.</li>
+            </ul>
+          </div>`,
 })
 
 add('services/utilities.html', {
@@ -597,43 +698,17 @@ add('services/paid.html', {
           </form>`,
 })
 
-const questionsSidebar = [
-  ['Монетизация', '/questions.html#monetization'],
-  ['Оплата ЖКУ', '/questions.html#payment'],
-  ['Перепрограммирование приборов учёта электроэнергии', '/questions.html#meters'],
-  ['Тарифы ЖКХ', '/questions.html#tariffs'],
-]
+const questionsSidebar = faqData.categories.map((cat) => [
+  `${cat.title} (${cat.items.length})`,
+  `/questions.html#${cat.id}`,
+])
 
 add('questions.html', {
   title: 'Вопросы',
   nav: 'questions',
   sidebar: questionsSidebar,
-  sidebarActive: '/questions.html#monetization',
-  body: `<h1>Вопросы</h1>
-          <div class="faq" id="monetization">
-            <details open>
-              <summary>Монетизация</summary>
-              <p>Разъяснения по монетизации льгот и порядку компенсации расходов на ЖКУ.</p>
-            </details>
-          </div>
-          <div class="faq" id="payment">
-            <details>
-              <summary>Оплата ЖКУ</summary>
-              <p>Оплатить можно через раздел «Оплата», банки и пункты приёма платежей. При ошибке в квитанции обратитесь в отдел расчётов.</p>
-            </details>
-          </div>
-          <div class="faq" id="meters">
-            <details>
-              <summary>Перепрограммирование приборов учёта электроэнергии</summary>
-              <p>Заявки на перепрограммирование приборов учёта принимаются через форму заявок или диспетчерскую.</p>
-            </details>
-          </div>
-          <div class="faq" id="tariffs">
-            <details>
-              <summary>Тарифы ЖКХ</summary>
-              <p>Актуальные тарифы публикуются в разделе «Услуги» → «ЖКУ и тарифы».</p>
-            </details>
-          </div>`,
+  sidebarActive: `/questions.html#${faqData.categories[0].id}`,
+  body: renderFaqBody(faqData),
 })
 
 add('forms/meters.html', {

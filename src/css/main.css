@@ -314,15 +314,17 @@ select {
 .subnav {
   background: var(--color-primary-soft);
   border-radius: var(--radius);
-  padding: 24px 20px;
+  padding: 24px 25px;
   display: flex;
   flex-direction: column;
   gap: 22px;
-  min-height: 420px;
+  min-height: 440px;
+  width: 300px;
 }
 
 .subnav {
   gap: 14px;
+  width: auto;
 }
 
 .sidebar__link,
@@ -332,11 +334,13 @@ select {
   justify-content: center;
   text-align: center;
   min-height: 80px;
+  width: 100%;
   padding: 12px 16px;
   border-radius: var(--radius);
   background: var(--color-primary-muted);
   color: var(--color-white);
   font-size: 20px;
+  font-weight: 400;
   line-height: 1.2;
   transition: background 0.2s ease, transform 0.2s ease;
 }
@@ -363,6 +367,11 @@ select {
   min-height: 420px;
 }
 
+.content-panel--services {
+  min-height: 635px;
+  padding: 60px 74px;
+}
+
 .content-panel h1 {
   margin: 0 0 20px;
   font-size: 28px;
@@ -385,11 +394,82 @@ select {
   font-size: 22px;
 }
 
+.services-overview {
+  max-width: 868px;
+  margin: 0 auto;
+}
+
+.services-overview p {
+  margin: 0 0 1.35em;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.services-overview p:last-child {
+  margin-bottom: 0;
+}
+
+.service-article {
+  text-align: left;
+}
+
+.service-article h1 {
+  text-align: center;
+}
+
+.service-article h2 {
+  margin: 28px 0 14px;
+  font-size: 22px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.service-article h3 {
+  margin: 22px 0 12px;
+  font-size: 19px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.service-article p {
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.service-article__docs {
+  margin: 20px 0 8px;
+}
+
+.service-article__docs-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.service-article ul {
+  margin: 0 0 8px;
+  padding-left: 1.2em;
+}
+
+.service-article li {
+  margin-bottom: 10px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 18px;
   margin-top: 24px;
+}
+
+.card-grid--services {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .card {
@@ -488,31 +568,85 @@ select {
   opacity: 0.9;
 }
 
-.faq details {
-  background: var(--color-primary-muted);
-  border-radius: 18px;
-  padding: 14px 18px;
-  margin-bottom: 12px;
-}
-
-.faq summary {
-  cursor: pointer;
-  font-size: 18px;
-  list-style: none;
-}
-
-.faq summary::-webkit-details-marker {
+.faq-category {
   display: none;
 }
 
-.faq details[open] summary {
-  margin-bottom: 8px;
+.faq-category.is-active {
+  display: block;
 }
 
-.faq p {
+.faq-category__title {
+  margin: 0 0 18px;
+  font-size: 24px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.faq-toc {
+  margin: 0 0 28px;
+  padding: 0 0 0 22px;
   text-align: left;
-  font-size: 16px;
+}
+
+.faq-toc li {
+  margin: 0 0 10px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.faq-toc a {
+  color: var(--color-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq-toc a:hover {
+  opacity: 0.85;
+}
+
+.faq-item {
+  background: var(--color-primary-muted);
+  border-radius: 18px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.faq-item__q {
   margin: 0;
+  padding: 14px 18px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  background: rgba(1, 0, 220, 0.35);
+}
+
+.faq-item__a {
+  padding: 14px 18px 8px;
+  text-align: left;
+}
+
+.faq-item__a p {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.faq-item__top {
+  display: inline-block;
+  margin: 0 18px 14px auto;
+  float: right;
+  clear: both;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq-item::after {
+  content: '';
+  display: table;
+  clear: both;
 }
 
 .team-list {
@@ -680,18 +814,29 @@ select {
   .sidebar,
   .subnav {
     min-height: 0;
+    width: 100%;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+    padding: 16px;
   }
 
   .content-panel {
     padding: 28px 20px;
   }
 
+  .content-panel--services {
+    min-height: 0;
+    padding: 28px 20px;
+  }
+
   .content-panel p,
   .content-panel h1 {
     font-size: 18px;
+  }
+
+  .card-grid--services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -702,6 +847,10 @@ select {
 
   .sidebar,
   .subnav {
+    grid-template-columns: 1fr;
+  }
+
+  .card-grid--services {
     grid-template-columns: 1fr;
   }
 
